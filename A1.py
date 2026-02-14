@@ -1,24 +1,33 @@
 import tkinter as tk
 import random
-import string
-def generate_password():
-    length = int(entry_length.get())   
-    characters = string.ascii_letters + string.digits + string.punctuation
-    password = ""
-    for i in range(length):
-        password += random.choice(characters)
-    label_result.config(text=password)
-window = tk.Tk()
-window.title("Random Password Generator")
-window.geometry("400x300")
-label_title = tk.Label(window, text="Random Password Generator", font=("Arial", 16))
-label_title.pack(pady=10)
-label_length = tk.Label(window, text="Enter Password Length:")
-label_length.pack()
-entry_length = tk.Entry(window)
-entry_length.pack()
-button_generate = tk.Button(window, text="Generate Password", command=generate_password)
-button_generate.pack(pady=10)
-label_result = tk.Label(window, text="", font=("Arial", 12), wraplength=350)
-label_result.pack(pady=10)
-window.mainloop()
+choices = ["Rock", "Paper", "Scissors"]
+def play(user):
+    computer = random.choice(choices)
+    user_label.config(text="You: " + user)
+    comp_label.config(text="Computer: " + computer)
+    if user == computer:
+        result_label.config(text="Tie!")
+    elif (user, computer) in [("Rock","Scissors"),
+                               ("Paper","Rock"),
+                               ("Scissors","Paper")]:
+        result_label.config(text="You Win!")
+    else:
+        result_label.config(text="Computer Wins!")
+def reset():
+    user_label.config(text="You: ")
+    comp_label.config(text="Computer: ")
+    result_label.config(text="")
+root = tk.Tk()
+root.title("Rock Paper Scissors")
+root.geometry("350x300")
+for choice in choices:
+    tk.Button(root, text=choice, width=10,
+              command=lambda c=choice: play(c)).pack(pady=5)
+user_label = tk.Label(root, text="You: ")
+user_label.pack()
+comp_label = tk.Label(root, text="Computer: ")
+comp_label.pack()
+result_label = tk.Label(root, text="", font=("Arial", 14))
+result_label.pack(pady=10)
+tk.Button(root, text="Reset", command=reset).pack()
+root.mainloop()
